@@ -1,0 +1,2383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Optifatima · Óptica en Alcobendas</title>
+<meta name="description" content="Óptica familiar en Alcobendas. Más de 20 años cuidando tu salud visual con el trato cercano que mereces. Revisiones, gafas y lentes de contacto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ═══════════════════════════════════════════════════════════════
+     DESIGN TOKENS · OPTIFATIMA
+     Estética: Editorial artesanal · Óptica familiar con alma local
+  ═══════════════════════════════════════════════════════════════ */
+  :root{
+    /* Tintas */
+    --ink: #1a1f2a;
+    --ink-soft: #2d3440;
+    --paper: #f8f3ea;
+    --paper-pure: #fdfaf4;
+    --warm: #ede2ce;
+    --warm-soft: #f3ead9;
+    
+    /* Acentos */
+    --accent: #b85c3e;
+    --accent-dark: #8f4527;
+    --accent-light: #e8c5b3;
+    --accent-wash: #f4e0d4;
+    
+    /* Complementarios */
+    --sage: #6b7a5e;
+    --sage-light: #a8b29a;
+    --gold: #c4a052;
+    --gold-soft: #dec489;
+    
+    /* Neutros */
+    --muted: #78716a;
+    --muted-soft: #9d968c;
+    --line: #e0d5c2;
+    --line-soft: #ebe3d2;
+    
+    /* Motion */
+    --ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  *, *::before, *::after{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html{
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body{
+    font-family: 'Inter Tight', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 17px;
+    overflow-x: hidden;
+  }
+  
+  .serif{
+    font-family: 'Fraunces', Georgia, serif;
+  }
+  
+  img{
+    max-width: 100%;
+    display: block;
+  }
+  
+  a{
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  button{
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     CONTAINER
+  ═══════════════════════════════════════════════════════════════ */
+  .container{
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+  
+  @media (max-width: 640px){
+    .container{ padding: 0 20px; }
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     HEADER
+  ═══════════════════════════════════════════════════════════════ */
+  .site-header{
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(248, 243, 234, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(224, 213, 194, 0.5);
+  }
+  
+  .header-inner{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+  }
+  
+  .logo{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  
+  .logo em{
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 400;
+  }
+  
+  .nav-menu{
+    display: flex;
+    gap: 36px;
+    list-style: none;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  
+  .nav-menu a{
+    color: var(--ink-soft);
+    transition: color 0.2s var(--ease);
+    position: relative;
+  }
+  
+  .nav-menu a::after{
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 0;
+    height: 1px;
+    background: var(--accent);
+    transition: width 0.3s var(--ease);
+  }
+  
+  .nav-menu a:hover{
+    color: var(--accent);
+  }
+  
+  .nav-menu a:hover::after{
+    width: 100%;
+  }
+  
+  .header-cta{
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .header-phone{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  
+  .header-phone strong{
+    color: var(--ink);
+    font-size: 15px;
+  }
+  
+  .btn-primary{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--paper-pure);
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-radius: 999px;
+    transition: all 0.25s var(--ease);
+  }
+  
+  .btn-primary:hover{
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 30px -10px rgba(184, 92, 62, 0.5);
+  }
+  
+  .btn-primary::after{
+    content: "→";
+    transition: transform 0.25s var(--ease);
+  }
+  
+  .btn-primary:hover::after{
+    transform: translateX(4px);
+  }
+  
+  .btn-ghost{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--ink);
+    padding: 12px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    border: 1.5px solid var(--ink);
+    border-radius: 999px;
+    transition: all 0.25s var(--ease);
+  }
+  
+  .btn-ghost:hover{
+    background: var(--ink);
+    color: var(--paper-pure);
+  }
+  
+  .menu-toggle{
+    display: none;
+    width: 40px;
+    height: 40px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+  }
+  
+  .menu-toggle span{
+    width: 22px;
+    height: 2px;
+    background: var(--ink);
+    transition: all 0.3s var(--ease);
+  }
+  
+  @media (max-width: 960px){
+    .nav-menu{ display: none; }
+    .header-phone{ display: none; }
+    .menu-toggle{ display: flex; }
+  }
+  
+  @media (max-width: 480px){
+    .btn-primary{ padding: 10px 16px; font-size: 13px; }
+    .logo{ font-size: 22px; }
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     HERO
+  ═══════════════════════════════════════════════════════════════ */
+  .hero{
+    padding: 80px 0 120px;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .hero::before{
+    content: "";
+    position: absolute;
+    top: 100px;
+    right: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, var(--accent-wash) 0%, transparent 70%);
+    opacity: 0.6;
+    z-index: 0;
+  }
+  
+  .hero-grid{
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .hero-eyebrow{
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 28px;
+  }
+  
+  .hero-eyebrow::before{
+    content: "";
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+  
+  .hero h1{
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(44px, 6vw, 80px);
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 28px;
+  }
+  
+  .hero h1 em{
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  
+  .hero-lead{
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+  
+  .hero-cta-group{
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 48px;
+  }
+  
+  .hero-trust{
+    display: flex;
+    gap: 32px;
+    padding-top: 32px;
+    border-top: 1px solid var(--line);
+  }
+  
+  .trust-item{
+    font-size: 14px;
+  }
+  
+  .trust-num{
+    font-family: 'Fraunces', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    display: block;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  
+  .trust-label{
+    color: var(--muted);
+    font-size: 13px;
+  }
+  
+  .hero-image{
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+  
+  .hero-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .hero-image-overlay{
+    position: absolute;
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+    background: rgba(26, 31, 42, 0.85);
+    backdrop-filter: blur(10px);
+    color: var(--paper-pure);
+    padding: 20px 24px;
+    border-radius: 4px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  
+  .overlay-rating{
+    font-family: 'Fraunces', serif;
+    font-size: 38px;
+    font-weight: 500;
+    line-height: 1;
+    color: var(--gold-soft);
+  }
+  
+  .overlay-stars{
+    color: var(--gold-soft);
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+  }
+  
+  .overlay-text{
+    font-size: 13px;
+    color: rgba(253, 250, 244, 0.75);
+  }
+  
+  @media (max-width: 960px){
+    .hero-grid{
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+    .hero{ padding: 48px 0 80px; }
+    .hero h1{ font-size: 44px; }
+    .hero-image{ aspect-ratio: 3 / 4; max-height: 500px; }
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     FRANJA DE CONFIANZA
+  ═══════════════════════════════════════════════════════════════ */
+  .trust-bar{
+    background: var(--ink);
+    color: var(--paper);
+    padding: 48px 0;
+    overflow: hidden;
+    position: relative;
+  }
+  
+  .trust-bar-inner{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+  }
+  
+  .trust-stat{
+    text-align: center;
+  }
+  
+  .trust-stat-num{
+    font-family: 'Fraunces', serif;
+    font-size: 54px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--gold-soft);
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+  }
+  
+  .trust-stat-label{
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(248, 243, 234, 0.7);
+  }
+  
+  @media (max-width: 720px){
+    .trust-bar-inner{ grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .trust-stat-num{ font-size: 40px; }
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     SECTIONS — TITULARES
+  ═══════════════════════════════════════════════════════════════ */
+  section{
+    padding: 120px 0;
+  }
+  
+  @media (max-width: 720px){
+    section{ padding: 80px 0; }
+  }
+  
+  .section-label{
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  
+  .section-label::before{
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+  
+  .section-title{
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(36px, 4.5vw, 58px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 20px;
+    max-width: 800px;
+  }
+  
+  .section-title em{
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  
+  .section-lead{
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 600px;
+  }
+  
+  .section-header{
+    margin-bottom: 64px;
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     SERVICIOS
+  ═══════════════════════════════════════════════════════════════ */
+  .services{
+    background: var(--paper);
+  }
+  
+  .services-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  
+  .service-card{
+    background: var(--paper-pure);
+    padding: 44px 36px;
+    transition: all 0.35s var(--ease);
+    position: relative;
+    cursor: pointer;
+  }
+  
+  .service-card:hover{
+    background: var(--warm-soft);
+    transform: translateY(-2px);
+  }
+  
+  .service-icon{
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 28px;
+    color: var(--accent);
+  }
+  
+  .service-icon svg{
+    width: 100%;
+    height: 100%;
+    stroke-width: 1.4;
+  }
+  
+  .service-card h3{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 24px;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+  
+  .service-card p{
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  
+  .service-link{
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: gap 0.25s var(--ease);
+  }
+  
+  .service-card:hover .service-link{
+    color: var(--accent);
+    gap: 14px;
+  }
+  
+  @media (max-width: 960px){
+    .services-grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+  
+  @media (max-width: 560px){
+    .services-grid{ grid-template-columns: 1fr; }
+    .service-card{ padding: 32px 24px; }
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     ESPECIALIDADES
+  ═══════════════════════════════════════════════════════════════ */
+  .specialties{
+    background: var(--warm);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .specialties::before{
+    content: "";
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: 300px;
+    height: 300px;
+    border: 1px solid var(--accent);
+    border-radius: 50%;
+    opacity: 0.15;
+  }
+  
+  .specialty{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-bottom: 100px;
+    position: relative;
+  }
+  
+  .specialty:last-child{ margin-bottom: 0; }
+  
+  .specialty:nth-child(even) .specialty-content{ order: 2; }
+  .specialty:nth-child(even) .specialty-image{ order: 1; }
+  
+  .specialty-number{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--accent);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+  }
+  
+  .specialty h3{
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(30px, 3.5vw, 44px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  
+  .specialty h3 em{
+    font-style: italic;
+    color: var(--accent);
+  }
+  
+  .specialty p{
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    margin-bottom: 28px;
+  }
+  
+  .specialty-features{
+    list-style: none;
+    margin-bottom: 32px;
+  }
+  
+  .specialty-features li{
+    padding: 10px 0 10px 28px;
+    position: relative;
+    font-size: 15px;
+    color: var(--ink-soft);
+    border-bottom: 1px solid var(--line);
+  }
+  
+  .specialty-features li::before{
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  
+  .specialty-image{
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 4px;
+    position: relative;
+  }
+  
+  .specialty-image img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
+  }
+  
+  .specialty:hover .specialty-image img{
+    transform: scale(1.04);
+  }
+  
+  @media (max-width: 900px){
+    .specialty{
+      grid-template-columns: 1fr;
+      gap: 40px;
+      margin-bottom: 80px;
+    }
+    .specialty:nth-child(even) .specialty-content{ order: 2; }
+    .specialty:nth-child(even) .specialty-image{ order: 1; }
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     EQUIPO / SOBRE NOSOTROS
+  ═══════════════════════════════════════════════════════════════ */
+  .team-section{
+    background: var(--ink);
+    color: var(--paper);
+  }
+  
+  .team-section .section-label{
+    color: var(--gold-soft);
+  }
+  
+  .team-section .section-label::before{
+    background: var(--gold-soft);
+  }
+  
+  .team-section .section-title{
+    color: var(--paper);
+  }
+  
+  .team-section .section-title em{
+    color: var(--gold-soft);
+  }
+  
+  .team-section .section-lead{
+    color: rgba(248, 243, 234, 0.75);
+  }
+  
+  .team-grid{
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+  }
+  
+  .team-card{
+    position: relative;
+    aspect-ratio: 3 / 4;
+    overflow: hidden;
+    border-radius: 4px;
+  }
+  
+  .team-card:first-child{
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+  
+  .team-card img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease-out);
+  }
+  
+  .team-card:hover img{
+    transform: scale(1.05);
+  }
+  
+  .team-card-info{
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 24px;
+    background: linear-gradient(to top, rgba(26, 31, 42, 0.95) 0%, transparent 100%);
+  }
+  
+  .team-card h4{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 20px;
+    color: var(--paper-pure);
+    margin-bottom: 4px;
+  }
+  
+  .team-card p{
+    font-size: 13px;
+    color: rgba(248, 243, 234, 0.7);
+    letter-spacing: 0.05em;
+  }
+  
+  .team-quote{
+    grid-column: 2 / 4;
+    padding: 48px;
+    background: var(--ink-soft);
+    border-radius: 4px;
+    position: relative;
+  }
+  
+  .team-quote::before{
+    content: "\201C";
+    position: absolute;
+    top: 12px;
+    left: 20px;
+    font-family: 'Fraunces', serif;
+    font-size: 80px;
+    color: var(--gold-soft);
+    line-height: 1;
+    opacity: 0.6;
+  }
+  
+  .team-quote blockquote{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    color: var(--paper);
+    margin-bottom: 20px;
+    font-weight: 400;
+  }
+  
+  .team-quote cite{
+    font-style: normal;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+  }
+  
+  @media (max-width: 900px){
+    .team-grid{
+      grid-template-columns: 1fr 1fr;
+    }
+    .team-card:first-child{
+      grid-column: span 2;
+      grid-row: auto;
+      aspect-ratio: 16 / 10;
+    }
+    .team-quote{
+      grid-column: 1 / 3;
+      padding: 32px;
+    }
+    .team-quote blockquote{ font-size: 18px; }
+  }
+  
+  @media (max-width: 560px){
+    .team-grid{ grid-template-columns: 1fr; }
+    .team-card:first-child{ grid-column: auto; aspect-ratio: 4 / 3; }
+    .team-quote{ grid-column: auto; }
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     MARCAS
+  ═══════════════════════════════════════════════════════════════ */
+  .brands{
+    background: var(--paper-pure);
+    padding: 80px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  
+  .brands-title{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 18px;
+    color: var(--muted);
+    text-align: center;
+    margin-bottom: 40px;
+    letter-spacing: 0.03em;
+  }
+  
+  .brands-grid{
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 24px;
+    align-items: center;
+  }
+  
+  .brand{
+    text-align: center;
+    padding: 16px 8px;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--muted);
+    letter-spacing: 0.01em;
+    border: 1px solid var(--line-soft);
+    border-radius: 4px;
+    transition: all 0.25s var(--ease);
+    cursor: default;
+  }
+  
+  .brand:hover{
+    color: var(--ink);
+    border-color: var(--accent-light);
+    background: var(--warm-soft);
+  }
+  
+  @media (max-width: 960px){
+    .brands-grid{ grid-template-columns: repeat(4, 1fr); }
+  }
+  
+  @media (max-width: 560px){
+    .brands-grid{ grid-template-columns: repeat(3, 1fr); }
+    .brand{ font-size: 15px; }
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     PROCESO
+  ═══════════════════════════════════════════════════════════════ */
+  .process{
+    background: var(--paper);
+    position: relative;
+  }
+  
+  .process-steps{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    margin-top: 48px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  
+  .process-step{
+    background: var(--paper-pure);
+    padding: 40px 28px;
+    position: relative;
+  }
+  
+  .step-num{
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 52px;
+    font-weight: 400;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 20px;
+    opacity: 0.8;
+  }
+  
+  .process-step h4{
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 12px;
+    letter-spacing: -0.01em;
+  }
+  
+  .process-step p{
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  
+  @media (max-width: 900px){
+    .process-steps{ grid-template-columns: repeat(2, 1fr); }
+  }
+  
+  @media (max-width: 560px){
+    .process-steps{ grid-template-columns: 1fr; }
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     TESTIMONIOS
+  ═══════════════════════════════════════════════════════════════ */
+  .reviews{
+    background: var(--warm-soft);
+  }
+  
+  .reviews-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  
+  .review-card{
+    background: var(--paper-pure);
+    padding: 36px;
+    border-radius: 4px;
+    border: 1px solid var(--line-soft);
+    position: relative;
+    transition: all 0.3s var(--ease);
+  }
+  
+  .review-card:hover{
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px -20px rgba(26, 31, 42, 0.1);
+  }
+  
+  .review-stars{
+    color: var(--gold);
+    font-size: 15px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  
+  .review-text{
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+  
+  .review-author{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  
+  .review-avatar{
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 17px;
+    color: var(--paper-pure);
+  }
+  
+  .avatar-1{ background: var(--accent); }
+  .avatar-2{ background: var(--sage); }
+  .avatar-3{ background: var(--navy, #2c3e5c); }
+  
+  .review-author-info strong{
+    display: block;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  
+  .review-author-info span{
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+  }
+  
+  @media (max-width: 900px){
+    .reviews-grid{ grid-template-columns: 1fr; }
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     CTA BANNER
+  ═══════════════════════════════════════════════════════════════ */
+  .cta-banner{
+    padding: 0;
+  }
+  
+  .cta-banner-inner{
+    background: var(--accent);
+    color: var(--paper-pure);
+    padding: 80px 60px;
+    border-radius: 4px;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .cta-banner-inner::before{
+    content: "";
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(253, 250, 244, 0.2);
+    border-radius: 50%;
+  }
+  
+  .cta-banner-inner::after{
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(253, 250, 244, 0.15);
+    border-radius: 50%;
+  }
+  
+  .cta-banner h2{
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .cta-banner h2 em{
+    font-style: italic;
+  }
+  
+  .cta-banner p{
+    font-size: 17px;
+    margin-top: 16px;
+    opacity: 0.9;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .cta-banner-actions{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .btn-white{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--paper-pure);
+    color: var(--accent);
+    padding: 16px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    border-radius: 999px;
+    transition: all 0.25s var(--ease);
+  }
+  
+  .btn-white:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+  }
+  
+  .btn-white-outline{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: transparent;
+    color: var(--paper-pure);
+    padding: 16px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    border: 1.5px solid rgba(253, 250, 244, 0.5);
+    border-radius: 999px;
+    transition: all 0.25s var(--ease);
+  }
+  
+  .btn-white-outline:hover{
+    background: rgba(253, 250, 244, 0.1);
+    border-color: var(--paper-pure);
+  }
+  
+  @media (max-width: 900px){
+    .cta-banner-inner{
+      grid-template-columns: 1fr;
+      padding: 56px 32px;
+      gap: 32px;
+    }
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     CONTACTO / UBICACIÓN
+  ═══════════════════════════════════════════════════════════════ */
+  .location{
+    background: var(--paper);
+  }
+  
+  .location-grid{
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 64px;
+    align-items: start;
+  }
+  
+  .location-info h2{
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  
+  .location-info h2 em{
+    font-style: italic;
+    color: var(--accent);
+  }
+  
+  .location-details{
+    margin-top: 40px;
+  }
+  
+  .location-item{
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  
+  .location-item:last-child{ border-bottom: none; }
+  
+  .location-icon{
+    width: 24px;
+    height: 24px;
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  
+  .location-item-content strong{
+    display: block;
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+    font-weight: 600;
+  }
+  
+  .location-item-content p,
+  .location-item-content a{
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  
+  .location-item-content a:hover{
+    color: var(--accent);
+  }
+  
+  .location-hours{
+    font-family: 'Inter Tight', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    color: var(--ink-soft) !important;
+    line-height: 1.8 !important;
+  }
+  
+  .location-map{
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 4px;
+    position: relative;
+  }
+  
+  .location-map img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  
+  .map-pin{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -100%);
+    background: var(--accent);
+    color: var(--paper-pure);
+    padding: 12px 20px;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.3);
+  }
+  
+  .map-pin::after{
+    content: "";
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-top: 8px solid var(--accent);
+  }
+  
+  @media (max-width: 900px){
+    .location-grid{ grid-template-columns: 1fr; gap: 40px; }
+    .location-map{ aspect-ratio: 4 / 3; }
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     FAQ
+  ═══════════════════════════════════════════════════════════════ */
+  .faq{
+    background: var(--warm-soft);
+  }
+  
+  .faq-list{
+    max-width: 800px;
+    margin: 48px auto 0;
+  }
+  
+  .faq-item{
+    border-bottom: 1px solid var(--line);
+  }
+  
+  .faq-question{
+    width: 100%;
+    padding: 28px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    text-align: left;
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 21px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+    transition: color 0.2s var(--ease);
+  }
+  
+  .faq-question:hover{
+    color: var(--accent);
+  }
+  
+  .faq-toggle{
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 18px;
+    color: var(--accent);
+    transition: all 0.3s var(--ease);
+  }
+  
+  .faq-item.open .faq-toggle{
+    transform: rotate(45deg);
+    background: var(--accent);
+    color: var(--paper-pure);
+    border-color: var(--accent);
+  }
+  
+  .faq-answer{
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s var(--ease-out), padding 0.4s var(--ease-out);
+  }
+  
+  .faq-item.open .faq-answer{
+    max-height: 300px;
+    padding: 0 0 32px;
+  }
+  
+  .faq-answer p{
+    font-size: 16px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    max-width: 700px;
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     FOOTER
+  ═══════════════════════════════════════════════════════════════ */
+  .site-footer{
+    background: var(--ink);
+    color: var(--paper);
+    padding: 80px 0 32px;
+  }
+  
+  .footer-grid{
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(248, 243, 234, 0.15);
+  }
+  
+  .footer-brand{
+    max-width: 320px;
+  }
+  
+  .footer-brand .logo{
+    color: var(--paper-pure);
+    margin-bottom: 20px;
+    display: inline-block;
+  }
+  
+  .footer-brand .logo em{
+    color: var(--gold-soft);
+  }
+  
+  .footer-brand p{
+    font-size: 15px;
+    color: rgba(248, 243, 234, 0.65);
+    line-height: 1.6;
+  }
+  
+  .footer-col h5{
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    margin-bottom: 20px;
+    font-weight: 600;
+  }
+  
+  .footer-col ul{
+    list-style: none;
+  }
+  
+  .footer-col li{
+    margin-bottom: 12px;
+  }
+  
+  .footer-col a{
+    font-size: 15px;
+    color: rgba(248, 243, 234, 0.75);
+    transition: color 0.2s var(--ease);
+  }
+  
+  .footer-col a:hover{
+    color: var(--paper-pure);
+  }
+  
+  .footer-bottom{
+    padding-top: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  
+  .footer-bottom p,
+  .footer-bottom a{
+    font-size: 13px;
+    color: rgba(248, 243, 234, 0.5);
+  }
+  
+  .footer-legal{
+    display: flex;
+    gap: 24px;
+  }
+  
+  @media (max-width: 800px){
+    .footer-grid{
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+    .footer-brand{
+      grid-column: 1 / 3;
+    }
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     FLOATING WHATSAPP
+  ═══════════════════════════════════════════════════════════════ */
+  .whatsapp-float{
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 60px;
+    height: 60px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.4);
+    z-index: 99;
+    transition: transform 0.3s var(--ease);
+  }
+  
+  .whatsapp-float:hover{
+    transform: scale(1.1);
+  }
+  
+  .whatsapp-float svg{
+    width: 32px;
+    height: 32px;
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     MOCKUP NOTICE BANNER (SOLO PARA DESARROLLO)
+  ═══════════════════════════════════════════════════════════════ */
+  .mockup-notice{
+    background: var(--ink);
+    color: var(--gold-soft);
+    padding: 10px 20px;
+    text-align: center;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid rgba(196, 160, 82, 0.2);
+  }
+  
+  .mockup-notice strong{
+    color: var(--paper-pure);
+    font-weight: 600;
+  }
+  
+  /* ═══════════════════════════════════════════════════════════════
+     ANIMACIONES AL SCROLL
+  ═══════════════════════════════════════════════════════════════ */
+  .reveal{
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  }
+  
+  .reveal.visible{
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     BANNER DE MOCKUP (QUITAR ANTES DE LANZAR)
+═══════════════════════════════════════════════════════════════ -->
+<div class="mockup-notice">
+  <strong>MOCKUP</strong> · Versión visual preliminar · Las imágenes son placeholders de Unsplash · Todo el contenido es ajustable tras la entrevista con Bruno
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HEADER
+═══════════════════════════════════════════════════════════════ -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#" class="logo">Opti<em>fatima</em></a>
+    
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#especialidades">Especialidades</a></li>
+        <li><a href="#equipo">Nosotros</a></li>
+        <li><a href="#marcas">Marcas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    
+    <div class="header-cta">
+      <div class="header-phone">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <strong>91 XXX XX XX</strong>
+      </div>
+      <a href="#contacto" class="btn-primary">Pide cita</a>
+      
+      <button class="menu-toggle" aria-label="Menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     HERO
+     [REEMPLAZAR: Foto del exterior de Optifatima (fachada + cartel)]
+     Categoría A1 · Sesión fotográfica profesional recomendada
+═══════════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-eyebrow">Tu óptica en Alcobendas</div>
+      <h1 class="serif">
+        Tu mirada es única.<br>
+        Nosotros la cuidamos <em>como tal</em>.
+      </h1>
+      <p class="hero-lead">
+        Llevamos más de 20 años cuidando la visión de los vecinos de Alcobendas 
+        con el trato cercano que solo una óptica familiar puede ofrecer.
+      </p>
+      
+      <div class="hero-cta-group">
+        <a href="#contacto" class="btn-primary">Pide tu cita</a>
+        <a href="tel:+34916000000" class="btn-ghost">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+          </svg>
+          Llámanos
+        </a>
+      </div>
+      
+      <div class="hero-trust">
+        <div class="trust-item">
+          <span class="trust-num">20+</span>
+          <span class="trust-label">años de experiencia</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-num">+50</span>
+          <span class="trust-label">marcas disponibles</span>
+        </div>
+        <div class="trust-item">
+          <span class="trust-num">4.8★</span>
+          <span class="trust-label">valoración Google</span>
+        </div>
+      </div>
+    </div>
+    
+    <div class="hero-image">
+      <!-- REEMPLAZAR CON: Foto real del exterior de Optifatima, día, luz natural, 
+           se ve el cartel y el escaparate. Formato vertical 4:5. 
+           Ver briefing Bloque 9 · Categoría A1 -->
+      <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=1200&q=85&auto=format&fit=crop&crop=entropy" 
+           alt="Fachada de Optifatima en Alcobendas">
+      
+      <div class="hero-image-overlay">
+        <div>
+          <div class="overlay-stars">★★★★★</div>
+          <div class="overlay-rating">4.8</div>
+        </div>
+        <div class="overlay-text">
+          Basado en más de 120 reseñas de<br>clientes reales en Google
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FRANJA DE CONFIANZA
+═══════════════════════════════════════════════════════════════ -->
+<section class="trust-bar" style="padding: 72px 0;">
+  <div class="container">
+    <div class="trust-bar-inner">
+      <div class="trust-stat">
+        <div class="trust-stat-num">20+</div>
+        <div class="trust-stat-label">Años en Alcobendas</div>
+      </div>
+      <div class="trust-stat">
+        <div class="trust-stat-num">+1.000</div>
+        <div class="trust-stat-label">Clientes satisfechos</div>
+      </div>
+      <div class="trust-stat">
+        <div class="trust-stat-num">+50</div>
+        <div class="trust-stat-label">Marcas disponibles</div>
+      </div>
+      <div class="trust-stat">
+        <div class="trust-stat-num">48h</div>
+        <div class="trust-stat-label">Entrega estándar</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SERVICIOS
+═══════════════════════════════════════════════════════════════ -->
+<section class="services" id="servicios">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Qué ofrecemos</div>
+      <h2 class="section-title serif">
+        Todo lo que necesitas<br>para cuidar tu <em>visión</em>
+      </h2>
+      <p class="section-lead">
+        Desde la revisión visual hasta la adaptación de lentes de contacto. 
+        Un servicio completo, sin prisa y con la atención que mereces.
+      </p>
+    </div>
+    
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+          </svg>
+        </div>
+        <h3 class="serif">Revisión visual completa</h3>
+        <p>Examen de 30 minutos con tecnología actualizada. Analizamos agudeza, refracción y salud ocular.</p>
+        <a href="#" class="service-link">Más información →</a>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="7" cy="14" r="5"/>
+            <circle cx="17" cy="14" r="5"/>
+            <path d="M12 14h-2M22 9l-2 3M2 9l2 3"/>
+          </svg>
+        </div>
+        <h3 class="serif">Gafas graduadas</h3>
+        <p>Amplio catálogo de monturas de primeras marcas con lentes personalizadas a tu graduación.</p>
+        <a href="#" class="service-link">Ver catálogo →</a>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+        </div>
+        <h3 class="serif">Gafas de sol</h3>
+        <p>Protección UV 100% y estilo en las mejores marcas. Con o sin graduación, para cualquier edad.</p>
+        <a href="#" class="service-link">Ver modelos →</a>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="4"/>
+          </svg>
+        </div>
+        <h3 class="serif">Lentes de contacto</h3>
+        <p>Adaptación personalizada y seguimiento continuo. Desde las primeras lentillas hasta las más avanzadas.</p>
+        <a href="#" class="service-link">Saber más →</a>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M9 11H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-4"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+        </div>
+        <h3 class="serif">Gafas infantiles</h3>
+        <p>Especialistas en vista infantil. Control de miopía, monturas resistentes y adaptación paciente.</p>
+        <a href="#" class="service-link">Para los más pequeños →</a>
+      </div>
+      
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+          </svg>
+        </div>
+        <h3 class="serif">Reparación y ajuste</h3>
+        <p>Reparamos y ajustamos tus gafas al momento. Servicio gratuito para nuestros clientes.</p>
+        <a href="#" class="service-link">Visítanos →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     ESPECIALIDADES
+═══════════════════════════════════════════════════════════════ -->
+<section class="specialties" id="especialidades">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">En lo que destacamos</div>
+      <h2 class="section-title serif">
+        Tres especialidades<br>que nos <em>distinguen</em>
+      </h2>
+      <p class="section-lead">
+        Más allá de vender gafas, nos especializamos en los casos donde el conocimiento 
+        técnico y la paciencia marcan toda la diferencia.
+      </p>
+    </div>
+    
+    <div class="specialty">
+      <div class="specialty-content">
+        <div class="specialty-number">— Especialidad 01</div>
+        <h3 class="serif">Gafas infantiles<br>y <em>control de miopía</em></h3>
+        <p>
+          La vista de los niños merece un cuidado especial. Somos especialistas en 
+          adaptación de gafas infantiles y en programas de control de miopía, 
+          un problema cada vez más frecuente por el uso de pantallas.
+        </p>
+        <ul class="specialty-features">
+          <li>Revisiones adaptadas a cada edad</li>
+          <li>Monturas resistentes, ligeras y cómodas</li>
+          <li>Lentes especiales para frenar la progresión miópica</li>
+          <li>Seguimiento personalizado cada 6 meses</li>
+        </ul>
+        <a href="#contacto" class="btn-primary">Pedir cita para mi hijo/a</a>
+      </div>
+      <div class="specialty-image">
+        <!-- REEMPLAZAR CON: Foto real de niño eligiendo gafas con asesor en Optifatima
+             Ver briefing Bloque 9 · Categoría H2 -->
+        <img src="https://images.unsplash.com/photo-1609743522653-52354461eb27?w=900&q=85&auto=format&fit=crop&crop=entropy" 
+             alt="Niño con gafas nuevas en Optifatima Alcobendas">
+      </div>
+    </div>
+    
+    <div class="specialty">
+      <div class="specialty-content">
+        <div class="specialty-number">— Especialidad 02</div>
+        <h3 class="serif">Lentes progresivas <em>premium</em></h3>
+        <p>
+          Las lentes progresivas no son todas iguales. Trabajamos con los mejores 
+          laboratorios del mercado (Zeiss, Essilor, Hoya) para que tengas una 
+          adaptación perfecta, sin mareos ni zonas borrosas.
+        </p>
+        <ul class="specialty-features">
+          <li>Medición personalizada con tecnología avanzada</li>
+          <li>Garantía de adaptación</li>
+          <li>Lentes de última generación</li>
+          <li>Seguimiento hasta que te acostumbres completamente</li>
+        </ul>
+        <a href="#contacto" class="btn-primary">Hablar con un especialista</a>
+      </div>
+      <div class="specialty-image">
+        <!-- REEMPLAZAR CON: Foto real de persona adulta/mediana edad con gafas progresivas 
+             o detalle de lente progresiva en Optifatima
+             Ver briefing Bloque 9 · Categoría D7 -->
+        <img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?w=900&q=85&auto=format&fit=crop&crop=entropy" 
+             alt="Lentes progresivas premium en Optifatima">
+      </div>
+    </div>
+    
+    <div class="specialty">
+      <div class="specialty-content">
+        <div class="specialty-number">— Especialidad 03</div>
+        <h3 class="serif">Visión <em>de oficina</em><br>y pantallas</h3>
+        <p>
+          ¿Trabajas 8 horas frente al ordenador? La fatiga visual digital es el 
+          problema ocular más común entre profesionales. Tenemos soluciones 
+          específicas para que tus ojos lleguen frescos al final del día.
+        </p>
+        <ul class="specialty-features">
+          <li>Análisis de hábitos de trabajo y ergonomía visual</li>
+          <li>Lentes con filtro de luz azul</li>
+          <li>Gafas específicas para distancias de pantalla</li>
+          <li>Revisiones empresariales para tu oficina</li>
+        </ul>
+        <a href="#contacto" class="btn-primary">Consulta fatiga visual</a>
+      </div>
+      <div class="specialty-image">
+        <!-- REEMPLAZAR CON: Foto real de persona trabajando con ordenador y gafas, 
+             o cliente oficinista en Optifatima
+             Ver briefing Bloque 9 · Categoría I3 -->
+        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=900&q=85&auto=format&fit=crop&crop=entropy" 
+             alt="Gafas para trabajo de oficina y pantallas">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     EQUIPO
+═══════════════════════════════════════════════════════════════ -->
+<section class="team-section" id="equipo">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Las personas detrás</div>
+      <h2 class="section-title serif">
+        Un equipo que<br>te conoce por <em>tu nombre</em>
+      </h2>
+      <p class="section-lead">
+        No somos una cadena. Somos vecinos de Alcobendas, como tú. 
+        Profesionales de la óptica que llevamos años cuidando de la visión 
+        de nuestros clientes con el trato que sólo una óptica familiar puede ofrecer.
+      </p>
+    </div>
+    
+    <div class="team-grid">
+      <div class="team-card">
+        <!-- REEMPLAZAR CON: Retrato individual de Bruno (propietario) en el local
+             Ver briefing Bloque 9 · Categoría G1 -->
+        <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=900&q=85&auto=format&fit=crop&crop=entropy" 
+             alt="Bruno · Propietario de Optifatima">
+        <div class="team-card-info">
+          <h4>Bruno</h4>
+          <p>Óptico-Optometrista · Propietario</p>
+        </div>
+      </div>
+      
+      <div class="team-card">
+        <!-- REEMPLAZAR CON: Retrato de miembro del equipo 2 (optometrista)
+             Ver briefing Bloque 9 · Categoría G8 -->
+        <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=85&auto=format&fit=crop&crop=entropy" 
+             alt="Miembro del equipo Optifatima">
+        <div class="team-card-info">
+          <h4>[Nombre]</h4>
+          <p>Óptico-Optometrista</p>
+        </div>
+      </div>
+      
+      <div class="team-card">
+        <!-- REEMPLAZAR CON: Retrato de miembro del equipo 3
+             Ver briefing Bloque 9 · Categoría G8 -->
+        <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=600&q=85&auto=format&fit=crop&crop=entropy" 
+             alt="Asesora de Optifatima">
+        <div class="team-card-info">
+          <h4>[Nombre]</h4>
+          <p>Asesora óptica</p>
+        </div>
+      </div>
+      
+      <div class="team-quote">
+        <blockquote>
+          Cada cliente que entra por nuestra puerta es una persona, no un número. 
+          Eso es lo que nos diferencia de las grandes cadenas y lo que nos 
+          hace levantarnos cada mañana con ilusión.
+        </blockquote>
+        <cite>— Bruno, propietario de Optifatima</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     MARCAS
+═══════════════════════════════════════════════════════════════ -->
+<section class="brands" id="marcas">
+  <div class="container">
+    <p class="brands-title">Trabajamos con las mejores marcas del mercado</p>
+    
+    <!-- NOTA: Estos son nombres en texto. Reemplazar con logos reales
+         (SVGs o PNGs) cuando se confirmen las marcas con Bruno -->
+    <div class="brands-grid">
+      <div class="brand">Ray-Ban</div>
+      <div class="brand">Persol</div>
+      <div class="brand">Silhouette</div>
+      <div class="brand">Gucci</div>
+      <div class="brand">Carolina H.</div>
+      <div class="brand">Oakley</div>
+      <div class="brand">Vogue</div>
+      <div class="brand">Tous</div>
+      <div class="brand">Police</div>
+      <div class="brand">Emporio A.</div>
+      <div class="brand">Chloé</div>
+      <div class="brand">Dior</div>
+      <div class="brand">Prada</div>
+      <div class="brand">Michael K.</div>
+      <div class="brand">Adidas</div>
+      <div class="brand">+40 más</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     PROCESO
+═══════════════════════════════════════════════════════════════ -->
+<section class="process">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Así trabajamos</div>
+      <h2 class="section-title serif">
+        Un proceso <em>pensado</em><br>para ti
+      </h2>
+      <p class="section-lead">
+        Desde que pides cita hasta que sales con tus gafas nuevas, 
+        todo está diseñado para que la experiencia sea fácil, clara y personal.
+      </p>
+    </div>
+    
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num serif">01</div>
+        <h4 class="serif">Pide tu cita</h4>
+        <p>
+          Por teléfono, WhatsApp o formulario. 
+          Sin esperas innecesarias, adaptándonos a tu horario.
+        </p>
+      </div>
+      
+      <div class="process-step">
+        <div class="step-num serif">02</div>
+        <h4 class="serif">Revisión completa</h4>
+        <p>
+          Examen visual de 30 minutos. 
+          Te explicamos todo con detalle, sin tecnicismos innecesarios.
+        </p>
+      </div>
+      
+      <div class="process-step">
+        <div class="step-num serif">03</div>
+        <h4 class="serif">Elige con calma</h4>
+        <p>
+          Te asesoramos en monturas, lentes y tratamientos. 
+          Sin prisa y sin presión por vender.
+        </p>
+      </div>
+      
+      <div class="process-step">
+        <div class="step-num serif">04</div>
+        <h4 class="serif">Entrega y ajuste</h4>
+        <p>
+          Tus gafas listas en 48h. 
+          Con garantía de adaptación y post-venta siempre disponible.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     TESTIMONIOS
+═══════════════════════════════════════════════════════════════ -->
+<section class="reviews">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Lo que dicen nuestros clientes</div>
+      <h2 class="section-title serif">
+        Reseñas reales de <em>Google</em>
+      </h2>
+      <p class="section-lead">
+        No las decimos nosotros, las dicen quienes ya confiaron en Optifatima.
+      </p>
+    </div>
+    
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          "Llevo más de 10 años viniendo a Optifatima. Siempre un trato excelente, 
+          me conocen por mi nombre y nunca me han vendido nada que no necesitara. 
+          Recomendada 100%."
+        </p>
+        <div class="review-author">
+          <div class="review-avatar avatar-1">M</div>
+          <div class="review-author-info">
+            <strong>María G.</strong>
+            <span>HACE 2 MESES · GOOGLE</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          "Primera vez que llevo a mi hija al óptico y la experiencia ha sido 
+          fantástica. Muy pacientes con ella, le explicaron todo y eligieron 
+          la montura perfecta. Volveremos seguro."
+        </p>
+        <div class="review-author">
+          <div class="review-avatar avatar-2">J</div>
+          <div class="review-author-info">
+            <strong>Javier L.</strong>
+            <span>HACE 3 SEMANAS · GOOGLE</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">
+          "Necesitaba lentes progresivas y después de probar en dos cadenas grandes 
+          sin éxito, en Optifatima dieron con la solución perfecta. Profesionales 
+          de verdad."
+        </p>
+        <div class="review-author">
+          <div class="review-avatar avatar-3">C</div>
+          <div class="review-author-info">
+            <strong>Carmen R.</strong>
+            <span>HACE 1 MES · GOOGLE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     CTA BANNER
+═══════════════════════════════════════════════════════════════ -->
+<section class="cta-banner">
+  <div class="container">
+    <div class="cta-banner-inner">
+      <div>
+        <h2 class="serif">
+          ¿Cuándo fue tu<br><em>última revisión</em>?
+        </h2>
+        <p>
+          Recomendamos revisarte la vista al menos una vez al año. 
+          La prevención es clave para una buena salud visual.
+        </p>
+      </div>
+      <div class="cta-banner-actions">
+        <a href="#contacto" class="btn-white">Pide cita ahora →</a>
+        <a href="tel:+34916000000" class="btn-white-outline">Prefiero llamar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     UBICACIÓN / CONTACTO
+═══════════════════════════════════════════════════════════════ -->
+<section class="location" id="contacto">
+  <div class="container">
+    <div class="location-grid">
+      <div class="location-info">
+        <div class="section-label">Visítanos</div>
+        <h2 class="serif">
+          En el corazón de<br><em>Alcobendas</em>
+        </h2>
+        <p class="section-lead">
+          A dos pasos de tu casa. Sin complicaciones, sin parking caro. 
+          La óptica de barrio que estabas buscando.
+        </p>
+        
+        <div class="location-details">
+          <div class="location-item">
+            <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <div class="location-item-content">
+              <strong>Dirección</strong>
+              <p>Calle [POR CONFIRMAR]<br>28100 Alcobendas, Madrid</p>
+            </div>
+          </div>
+          
+          <div class="location-item">
+            <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <div class="location-item-content">
+              <strong>Teléfono</strong>
+              <a href="tel:+34916000000">91 XXX XX XX</a>
+            </div>
+          </div>
+          
+          <div class="location-item">
+            <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <div class="location-item-content">
+              <strong>WhatsApp</strong>
+              <a href="https://wa.me/34600000000">+34 6XX XXX XXX</a>
+            </div>
+          </div>
+          
+          <div class="location-item">
+            <svg class="location-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 6v6l4 2"/>
+            </svg>
+            <div class="location-item-content">
+              <strong>Horarios</strong>
+              <p class="location-hours">
+                Lunes a Viernes · 10:00 — 14:00 y 17:00 — 20:30<br>
+                Sábados · 10:00 — 14:00<br>
+                Domingos · Cerrado
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="location-map">
+        <!-- REEMPLAZAR CON: Google Maps iframe embed centrado en la dirección real
+             de Optifatima Alcobendas. Por ahora usamos imagen placeholder. -->
+        <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?w=800&q=85&auto=format&fit=crop" 
+             alt="Ubicación de Optifatima en Alcobendas">
+        <div class="map-pin">📍 Optifatima</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FAQ
+═══════════════════════════════════════════════════════════════ -->
+<section class="faq">
+  <div class="container">
+    <div class="section-header" style="text-align: center;">
+      <div class="section-label" style="justify-content: center;">Preguntas frecuentes</div>
+      <h2 class="section-title serif" style="margin: 0 auto;">
+        Todo lo que quieras <em>saber</em>
+      </h2>
+    </div>
+    
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Cada cuánto debo revisarme la vista?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            Recomendamos una revisión anual para adultos y cada 6 meses para niños 
+            y personas mayores de 60 años. Muchos problemas visuales no dan síntomas 
+            en fases iniciales, por lo que la detección precoz es clave. La revisión 
+            solo toma 30 minutos y puede ahorrarte problemas futuros.
+          </p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Puedo venir sin cita previa?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            Sí, puedes venir sin cita para consultas rápidas, reparaciones o compras. 
+            Para revisiones visuales completas recomendamos pedir cita para que 
+            podamos atenderte con el tiempo que mereces, sin esperas.
+          </p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Cuánto tiempo tarda la fabricación de unas gafas?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            El plazo estándar es de 48-72 horas para lentes monofocales y de 3-5 días 
+            para progresivas o tratamientos especiales. Si tienes urgencia, consúltanos: 
+            tenemos servicio rápido para casos puntuales.
+          </p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Ofrecéis financiación?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            Sí, ofrecemos financiación sin intereses hasta 12 meses para compras 
+            superiores a 200€. También tenemos opciones para compras mayores con 
+            plazos más amplios. Consúltanos en tienda y te hacemos un plan a medida.
+          </p>
+        </div>
+      </div>
+      
+      <div class="faq-item">
+        <button class="faq-question">
+          ¿Qué incluye la garantía?
+          <span class="faq-toggle">+</span>
+        </button>
+        <div class="faq-answer">
+          <p>
+            Todas nuestras gafas incluyen 2 años de garantía en monturas y lentes. 
+            Además, ofrecemos garantía de adaptación: si en 30 días no te adaptas 
+            a unas lentes progresivas, las ajustamos o te devolvemos el importe.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">Opti<em>fatima</em></a>
+        <p>
+          Tu óptica de confianza en Alcobendas. 
+          Más de 20 años cuidando la visión de nuestros vecinos 
+          con el trato cercano que solo una óptica familiar puede ofrecer.
+        </p>
+      </div>
+      
+      <div class="footer-col">
+        <h5>Servicios</h5>
+        <ul>
+          <li><a href="#">Revisión visual</a></li>
+          <li><a href="#">Gafas graduadas</a></li>
+          <li><a href="#">Lentes de contacto</a></li>
+          <li><a href="#">Gafas de sol</a></li>
+          <li><a href="#">Gafas infantiles</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h5>Optifatima</h5>
+        <ul>
+          <li><a href="#equipo">Nosotros</a></li>
+          <li><a href="#especialidades">Especialidades</a></li>
+          <li><a href="#marcas">Marcas</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+          <li><a href="#">Blog</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h5>Contacto</h5>
+        <ul>
+          <li><a href="tel:+34916000000">91 XXX XX XX</a></li>
+          <li><a href="https://wa.me/34600000000">WhatsApp</a></li>
+          <li><a href="mailto:hola@optifatima.es">hola@optifatima.es</a></li>
+          <li><a href="#">Cómo llegar</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>© 2026 Optifatima · Óptica en Alcobendas</p>
+      <div class="footer-legal">
+        <a href="#">Aviso legal</a>
+        <a href="#">Política de privacidad</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     WHATSAPP FLOTANTE
+═══════════════════════════════════════════════════════════════ -->
+<a href="https://wa.me/34600000000?text=Hola,%20me%20gustaría%20pedir%20cita" 
+   class="whatsapp-float" 
+   aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     JAVASCRIPT MÍNIMO
+═══════════════════════════════════════════════════════════════ -->
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const item = q.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      
+      // Cerrar todos
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      
+      // Abrir el clicado si estaba cerrado
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+  
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  
+  document.querySelectorAll('section > .container > *').forEach(el => {
+    el.classList.add('reveal');
+    observer.observe(el);
+  });
+</script>
+
+</body>
+</html>
